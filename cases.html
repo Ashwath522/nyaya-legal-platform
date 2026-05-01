@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYAYA — Case Analysis</title>
+    <link rel="stylesheet" href="home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <style>
+        body { 
+            background: #fdfdfd; 
+            color: #000; 
+            min-height: 100vh;
+        }
+        #cases-navbar { 
+            background: #000; 
+            padding: 15px 40px; 
+            border-bottom: 2px solid #c9a84c; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        .main-layout { 
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .case-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .case-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .case-card {
+            background: #fff;
+            border: 2px solid #000;
+            padding: 30px;
+            box-shadow: 8px 8px 0 #000;
+            position: relative;
+        }
+        
+        .loading {
+            text-align: center;
+            opacity: 0.7;
+            font-size: 1.2rem;
+            padding: 50px;
+        }
+
+        .case-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .video-container {
+            margin-top: 30px;
+            border: 2px solid #000;
+            box-shadow: 4px 4px 0 #c9a84c;
+        }
+        .video-container iframe {
+            width: 100%;
+            height: 400px;
+            display: block;
+        }
+
+        .act-link-container {
+            margin-top: 15px;
+            padding: 12px;
+            border: 1px dashed rgba(201, 168, 76, 0.5);
+            background: rgba(201, 168, 76, 0.05);
+            display: block;
+        }
+        .act-link {
+            color: #c9a84c;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STATIC NAVBAR -->
+    <header id="cases-navbar">
+        <a href="/" class="logo" style="color: #fff; text-decoration: none; font-size: 1.5rem; font-weight: 700; font-family: 'Playfair Display', serif;">N<span style="color:#c9a84c;">Y</span>AYA</a>
+        <nav>
+            <ul style="display: flex; gap: 2rem; list-style: none; margin:0;">
+                <li><a href="/" style="color: #fff; text-decoration:none;">Home</a></li>
+                <li><a href="acts.html" style="color: #fff; text-decoration:none;">Acts</a></li>
+                <li><a href="cases.html" class="active" style="color: #c9a84c; text-decoration:none; font-weight:700;">Cases</a></li>
+                <li><a href="lawyers.html" style="color: #fff; text-decoration:none;">Lawyers</a></li>
+                <li><a href="chat.html" style="color: #fff; text-decoration:none;">AI Chat</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-layout">
+        <div class="case-header">
+            <h1 id="case-title">AI Case Summarizer</h1>
+            <p>Enter a verified NYAYA Case ID or Legal Query below to generate a full case summary.</p>
+        </div>
+
+        <div style="display: flex; gap:10px; margin-bottom: 30px;">
+            <input type="text" id="case-search-input" placeholder="Enter Case ID (e.g. KV-2023) or past precedence topic" style="flex:1; padding: 15px; border:2px solid #000; font-family: inherit; font-size:1rem; outline:none;">
+            <button id="case-search-btn" class="btn btn-primary" style="background:#000; color:#fff; padding: 0 30px; border:2px solid #c9a84c; font-weight:700; cursor:pointer;">Summarize</button>
+        </div>
+
+        <!-- Featured Cases Grid -->
+        <div class="featured-cases" id="featured-cases" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px;">
+            <!-- Solved Column -->
+            <div class="case-column">
+                <h3 style="margin-bottom: 15px; border-bottom: 2px solid #000; padding-bottom: 5px;"><span class="gold">●</span> Solved Cases</h3>
+                
+                <div class="demo-case-card" data-query="Analyze Kesavananda Bharati v. State of Kerala (1973). You MUST include CASE_VIDEO: https://www.youtube.com/watch?v=FPTd2E1z85U in your response exactly as written." style="background: #fff; border: 2px solid #000; padding: 20px; cursor: pointer; margin-bottom: 15px; transition: transform 0.2s;">
+                    <strong style="display:block; margin-bottom:5px;">Kesavananda Bharati v. State of Kerala</strong>
+                    <span style="font-size:0.85rem; color:#666;">Constitutional Law • Video Analysis Included</span>
+                </div>
+
+                <div class="demo-case-card" data-query="Analyze Vishaka v. State of Rajasthan (1997). You MUST include CASE_VIDEO: https://www.youtube.com/watch?v=jWq0y_7y4Jg in your response exactly as written." style="background: #fff; border: 2px solid #000; padding: 20px; cursor: pointer; transition: transform 0.2s;">
+                    <strong style="display:block; margin-bottom:5px;">Vishaka v. State of Rajasthan</strong>
+                    <span style="font-size:0.85rem; color:#666;">Harassment • Video Analysis Included</span>
+                </div>
+            </div>
+
+            <!-- Unsolved Column -->
+            <div class="case-column">
+                <h3 style="margin-bottom: 15px; border-bottom: 2px solid #000; padding-bottom: 5px;">○ Unsolved Cases</h3>
+                
+                <div class="demo-case-card" data-query="Analyze the hypothetical missing documents unsolved property dispute case titled Sharma Real Estate Dispute. Explain why it is unsolved. You MUST include CASE_VIDEO: https://www.youtube.com/watch?v=x7E-cQ77n3o in your response exactly as written." style="background: #fff; border: 2px dashed #000; padding: 20px; cursor: pointer; margin-bottom: 15px; transition: transform 0.2s;">
+                    <strong style="display:block; margin-bottom:5px;">Sharma Real Estate Dispute</strong>
+                    <span style="font-size:0.85rem; color:#666;">Land Dispute • Missing Documents</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-card" id="case-output-card" style="display:none;">
+            <div id="case-content"></div>
+            <div id="continue-container" style="margin-top: 30px; text-align: center; display:none;">
+                <button class="btn btn-outline" id="continue-case-btn" style="border: 2px solid #000; color: #000; padding: 12px 25px; font-weight: 600; font-family: inherit; cursor: pointer;">Tell me more about this Case</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('case-search-input');
+            const searchBtn = document.getElementById('case-search-btn');
+            const outputCard = document.getElementById('case-output-card');
+            const contentDiv = document.getElementById('case-content');
+            const continueContainer = document.getElementById('continue-container');
+            const continueBtn = document.getElementById('continue-case-btn');
+            const featuredGrid = document.getElementById('featured-cases');
+            
+            let currentQuery = "";
+
+            // Autoload if redirected from Chat
+            const urlParams = new URLSearchParams(window.location.search);
+            const passedId = urlParams.get('id');
+            if (passedId) {
+                searchInput.value = passedId;
+                fetchCaseSummary(passedId);
+            }
+
+            // Featured Case Buttons
+            document.querySelectorAll('.demo-case-card').forEach(card => {
+                card.addEventListener('click', () => {
+                   const q = card.getAttribute('data-query');
+                   searchInput.value = card.querySelector('strong').textContent;
+                   fetchCaseSummary(q);
+                });
+            });
+
+            searchBtn.addEventListener('click', () => {
+                const q = searchInput.value.trim();
+                if (q) fetchCaseSummary(q);
+            });
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const q = searchInput.value.trim();
+                    if (q) fetchCaseSummary(q);
+                }
+            });
+
+            continueBtn.addEventListener('click', () => {
+                continueBtn.textContent = "Loading more details...";
+                continueBtn.disabled = true;
+                const followUp = "Please elaborate heavily and tell me more about the history, documents, and precedents of the following case: " + currentQuery;
+                fetchCaseSummary(followUp, true);
+            });
+
+            async function fetchCaseSummary(query, isFollowUp = false) {
+                if (!isFollowUp) {
+                    currentQuery = query;
+                    outputCard.style.display = 'block';
+                    if (featuredGrid) featuredGrid.style.display = 'none';
+                    continueContainer.style.display = 'none';
+                    contentDiv.innerHTML = '<div class="loading">Consulting AI Case Records...</div>';
+                }
+                
+                try {
+                    // Force the summarizer prompt
+                    const response = await fetch(`http://localhost:8080/api/legal/search?query=${encodeURIComponent("Summarize details for the Indian case record associated with: " + query)}&promptType=summarizer`);
+                    
+                    if (!response.ok) throw new Error("API Error");
+                    const data = await response.json();
+                    let rawText = data.result || "No records found.";
+                    
+                    if (isFollowUp) {
+                        renderCaseSummary(rawText, true);
+                    } else {
+                        renderCaseSummary(rawText);
+                    }
+                } catch (err) {
+                    if (!isFollowUp) {
+                         contentDiv.innerHTML = '<div class="loading" style="color:red;">Error connecting to NYAYA backend.</div>';
+                    } else {
+                         continueBtn.textContent = "Error. Try again.";
+                         continueBtn.disabled = false;
+                    }
+                }
+            }
+
+            function renderCaseSummary(text, isFollowUp = false) {
+                let html = text;
+
+                // Extract relevant acts
+                if (html.includes('RELEVANT_ACT:')) {
+                    const lines = html.split('\n');
+                    html = lines.map(line => {
+                        if (line.includes('RELEVANT_ACT:')) {
+                            const actContent = line.replace('RELEVANT_ACT:', '').trim();
+                            return `<div class="act-link-container">
+                                Requires Act Review: <a href="acts.html?query=${encodeURIComponent(actContent)}" class="act-link" target="_blank">${actContent}</a>
+                            </div>`;
+                        }
+                        return line;
+                    }).join('<br>'); // Join non-act lines as normal text
+                } else {
+                    html = html.replace(/\n/g, '<br>');
+                }
+
+                // Extract Video Link
+                if (html.includes('CASE_VIDEO:')) {
+                    const regex = /CASE_VIDEO:\s*(https?:\/\/[^\s]+)/i;
+                    const match = html.match(regex);
+                    if (match && match[1]) {
+                        const url = match[1];
+                        // Convert watch url to embed url roughly
+                        let embedUrl = url;
+                        if (url.includes('watch?v=')) {
+                            embedUrl = url.replace('watch?v=', 'embed/');
+                        }
+                        
+                        html = html.replace(match[0], `<div class="video-container">
+                            <iframe src="${embedUrl}" frameborder="0" allowfullscreen></iframe>
+                        </div>`);
+                    }
+                }
+
+                if (isFollowUp) {
+                    const appendDiv = document.createElement('div');
+                    appendDiv.className = "case-text";
+                    appendDiv.style.marginTop = "20px";
+                    appendDiv.style.paddingTop = "20px";
+                    appendDiv.style.borderTop = "1px solid #ddd";
+                    appendDiv.innerHTML = html;
+                    contentDiv.appendChild(appendDiv);
+                    
+                    continueBtn.textContent = 'Tell me even more...';
+                    continueBtn.disabled = false;
+                } else {
+                    contentDiv.innerHTML = `<div class="case-text">${html}</div>`;
+                    continueContainer.style.display = 'block';
+                    continueBtn.textContent = 'Tell me more about this Case';
+                    continueBtn.disabled = false;
+                    gsap.fromTo(outputCard, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5 });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

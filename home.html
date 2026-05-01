@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYAYA — Justice for Every Indian</title>
+    <meta name="description" content="AI-Powered Indian Legal Platform. Simplified legal insights, lawyer connecting, and act browsing.">
+    <link rel="stylesheet" href="home.css">
+    <!-- Google Fonts - Inter & Playfair Display for a premium look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="home.js" defer></script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header id="navbar">
+        <a href="home.html" class="logo">N<span class="gold">Y</span>AYA</a>
+        <button id="hamburger" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="nav-links">
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li><li><a href="acts.html">Acts</a></li>
+                
+                <li><a href="cases.html">Cases</a></li>
+                <li><a href="lawyers.html">Lawyers</a></li>
+                <li><a href="chat.html">AI Chat</a></li>
+                <li><a href="login.html" id="nav-login">Login</a></li>
+                <li id="lawyer-messages-link" style="display: none;">
+                    <a href="lawyer_chat.html">Messages <span id="msg-badge" class="badge-new" style="display: none;">0</span></a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero">
+        <!-- SVG Watermark - Scales of Justice -->
+        <div class="hero-watermark">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M50 10 V90" /> <!-- Main Column -->
+                <path d="M30 90 H70" /> <!-- Base -->
+                <!-- The Swinging Beam Group -->
+                <g class="swinging-arm">
+                    <path d="M10 30 L90 30" stroke-width="2" /> <!-- Beam -->
+                    <path d="M10 30 L5 60 H15 L10 30" fill="rgba(0,0,0,0.05)" /> <!-- Left Pan -->
+                    <path d="M90 30 L85 60 H95 L90 30" fill="rgba(0,0,0,0.05)" /> <!-- Right Pan -->
+                </g>
+            </svg>
+        </div>
+        
+        <div class="hero-content">
+            <h1 id="hero-heading">
+                <span class="typewriter-text"></span><span class="cursor">|</span>
+            </h1>
+            <p class="hero-sub reveal-up">Simplifying Indian Law through Artificial Intelligence. Professional insights for citizens and lawyers alike.</p>
+            <div class="hero-buttons reveal-up">
+                <a href="chat.html" class="btn btn-primary">Start AI Consultation</a>
+                <a href="acts.html" class="btn btn-outline">Browse Legal Acts</a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <section id="stats-bar">
+        <div class="stats-grid">
+            <div class="stat-item reveal-up">
+                <span class="stat-count" data-target="15000">0</span>
+                <span class="stat-label">Cases Analyzed</span>
+            </div>
+            <div class="stat-item reveal-up">
+                <span class="stat-count" data-target="500">0</span>
+                <span class="stat-label">Verified Lawyers</span>
+            </div>
+            <div class="stat-item reveal-up">
+                <span class="stat-count" data-target="2500">0</span>
+                <span class="stat-label">Acts Covered</span>
+            </div>
+            <div class="stat-item reveal-up">
+                <span class="stat-count" data-target="50000">0</span>
+                <span class="stat-label">Citizens Helped</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="section">
+        <div class="section-container">
+            <h2 class="section-title reveal-up">Bridging the Gap to <span class="gold">Justice</span></h2>
+            <p class="section-subtitle reveal-up">Our intelligent workflow ensures you get the right legal help at the right time.</p>
+            <div class="steps-grid">
+                <div class="step-card reveal-up">
+                    <span class="step-number">01</span>
+                    <div class="step-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                    </div>
+                    <h3>AI Consultation</h3>
+                    <p>Describe your situation in plain language. Our AI identifies relevant laws and sections instantly.</p>
+                </div>
+                <div class="step-card reveal-up">
+                    <span class="step-number">02</span>
+                    <div class="step-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <h3>Case Matching</h3>
+                    <p>Find similar solved cases from our vast database to understand potential outcomes and strategies.</p>
+                </div>
+                <div class="step-card reveal-up">
+                    <span class="step-number">03</span>
+                    <div class="step-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                    <h3>Connect with Experts</h3>
+                    <p>Browse verified lawyer portfolios and start direct conversations with specialists in your legal matter.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEGAL ACTS SECTION -->
+    <section id="legal-acts" class="section">
+        <div class="section-container">
+            <h2 class="section-title reveal-up">Core Indian <span class="gold">Statutes</span></h2>
+            <p class="section-subtitle reveal-up">Access the foundational laws governing our nation with simplified explanations.</p>
+            <div class="acts-grid">
+                <!-- IPC -->
+                <div class="act-card reveal-up">
+                    <div class="act-badge badge-criminal">Criminal</div>
+                    <h3>Indian Penal Code</h3>
+                    <p class="act-short">IPC, 1860</p>
+                    <p class="act-desc">The primary code defining offences and punishments in India, covering major crimes since the colonial era.</p>
+                    <div class="act-meta">
+                        <span class="act-sections">511 Sections</span>
+                        <a href="acts.html?query=IPC" class="act-link">Learn More</a>
+                    </div>
+                </div>
+                <!-- CrPC -->
+                <div class="act-card reveal-up">
+                    <div class="act-badge badge-procedural">Procedural</div>
+                    <h3>Code of Criminal Procedure</h3>
+                    <p class="act-short">CrPC, 1973</p>
+                    <p class="act-desc">The law governing investigation, arrest, and trial procedures for all criminal offences in India.</p>
+                    <div class="act-meta">
+                        <span class="act-sections">484 Sections</span>
+                        <a href="acts.html?query=CrPC" class="act-link">Learn More</a>
+                    </div>
+                </div>
+                <!-- BNS -->
+                <div class="act-card reveal-up">
+                    <div class="act-badge badge-new">New 2023</div>
+                    <h3>Bharatiya Nyaya Sanhita</h3>
+                    <p class="act-short">BNS, 2023</p>
+                    <p class="act-desc">The modernized criminal code replacing IPC, introducing digital evidence laws and community service rules.</p>
+                    <div class="act-meta">
+                        <span class="act-sections">358 Sections</span>
+                        <a href="acts.html?query=BNS" class="act-link">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scale-divider">
+                <svg class="swinging-scale" viewBox="0 0 120 80" fill="none">
+                    <path d="M60 10 V70" stroke="#c9a84c" stroke-width="3" /> <!-- Pillar -->
+                    <path d="M45 70 H75" stroke="#c9a84c" stroke-width="2" /> <!-- Pillar Base -->
+                    <!-- The Parts that swing -->
+                    <g class="scale-top-group">
+                        <path class="scale-beam" d="M10 25 L110 25" stroke="#000" stroke-width="3" /> <!-- Beam -->
+                        <!-- Pans -->
+                        <g class="pan pan-left">
+                            <path d="M10 25 L5 55 H15 L10 25" stroke="#000" stroke-width="2" fill="rgba(201,168,76,0.1)" />
+                        </g>
+                        <g class="pan pan-right">
+                            <path d="M110 25 L105 55 H115 L110 25" stroke="#000" stroke-width="2" fill="rgba(201,168,76,0.1)" />
+                        </g>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOP CASES SECTION -->
+    <section id="top-cases" class="section">
+        <div class="section-container">
+            <div class="cases-header">
+                <div class="reveal-up">
+                    <h2 class="section-title">Landmark <span class="gold">Judgments</span></h2>
+                    <p class="section-subtitle">Study the cases that shaped Indian Constitutional and Criminal law history.</p>
+                </div>
+                <div id="mini-gavel" class="mini-gavel">
+                    <div class="mg-head"></div>
+                    <div class="mg-handle"></div>
+                </div>
+            </div>
+
+            <div class="carousel-wrapper">
+                <button id="carousel-prev" class="carousel-btn carousel-prev">&lt;</button>
+                <div id="carousel-track" class="carousel-track">
+                    <!-- Case 1 -->
+                    <div class="case-card">
+                        <div class="case-year">1973</div>
+                        <span class="case-type">Constitutional</span>
+                        <h3>Kesavananda Bharati v. State of Kerala</h3>
+                        <p class="case-verdict">Established the "Basic Structure Doctrine", limiting Parliament's power to amend the constitution.</p>
+                        <span class="case-tag">Supreme Court</span>
+                    </div>
+                    <!-- Case 2 -->
+                    <div class="case-card">
+                        <div class="case-year">2017</div>
+                        <span class="case-type">Privacy</span>
+                        <h3>Justice K.S. Puttaswamy v. Union of India</h3>
+                        <p class="case-verdict">Declared Right to Privacy as a fundamental right under Article 21 of the Constitution.</p>
+                        <span class="case-tag">Landmark</span>
+                    </div>
+                    <!-- Case 3 -->
+                    <div class="case-card">
+                        <div class="case-year">1992</div>
+                        <span class="case-type">Reservation</span>
+                        <h3>Indra Sawhney v. Union of India</h3>
+                        <p class="case-verdict">Upheld the 27% OBC reservation while introducing the concept of "Creamy Layer".</p>
+                        <span class="case-tag">Fundamental Rights</span>
+                    </div>
+                    <!-- Case 4 -->
+                    <div class="case-card">
+                        <div class="case-year">1978</div>
+                        <span class="case-type">Personal Liberty</span>
+                        <h3>Maneka Gandhi v. Union of India</h3>
+                        <p class="case-verdict">Expanded the scope of 'Right to Life' and 'Personal Liberty' under Article 21.</p>
+                        <span class="case-tag">Article 21</span>
+                    </div>
+                </div>
+                <button id="carousel-next" class="carousel-btn carousel-next">&gt;</button>
+            </div>
+            
+            <div id="carousel-dots" class="carousel-dots"></div>
+        </div>
+    </section>
+
+    <!-- LAWYERS SECTION -->
+    <section id="lawyers-section" class="section">
+        <div class="section-container">
+            <h2 class="section-title reveal-up">Expert Legal <span class="gold">Counsel</span></h2>
+            <p class="section-subtitle reveal-up">Connect with the top specialized advocates from across India.</p>
+            
+            <div id="lawyers-grid-dynamic" class="lawyers-grid">
+                <!-- Loaded dynamically via home.js -->
+                <div class="loading-state" style="grid-column: 1/-1;">
+                    <p>Securing counsel...</p>
+                </div>
+            </div>
+
+            <div class="lawyers-cta reveal-up">
+                <a href="lawyers.html" class="btn btn-primary">View All Registered Lawyers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANONYMOUS HELP SECTION -->
+    <section id="anonymous-help" class="section">
+        <div class="section-container">
+            <div class="anon-inner reveal-up">
+                <div class="anon-content">
+                    <div class="lock-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.2">
+                            <path id="lock-shackle" d="M7 11V7a5 5 0 0110 0v4" stroke-linecap="round" />
+                            <rect x="5" y="11" width="14" height="10" rx="1" fill="rgba(201,168,76,0.05)" />
+                            <path d="M12 14 v3" stroke-width="2" stroke-linecap="round" />
+                            <circle cx="12" cy="18" r="1" fill="#c9a84c" />
+                            <path class="lock-glow" d="M12 11 A 5 5 0 0 1 12 21 A 5 5 0 0 1 12 11" stroke="rgba(201,168,76,0.2)" stroke-width="0.5" />
+                        </svg>
+                    </div>
+                    <div class="anon-text">
+                        <h2>Your Secrecy, <span class="gold">Our Priority</span></h2>
+                        <p>Discuss sensitive legal matters with total anonymity. No personal data is stored unless you choose to connect with a lawyer officially.</p>
+                        <a href="lawyer_chat.html?mode=anonymous" class="btn btn-outline" style="border-color: #c9a84c; color: #c9a84c;">Start Anonymous Session</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="main-footer">
+        <div class="footer-inner">
+            <div class="footer-left">
+                <div class="footer-logo">N<span class="gold">Y</span>AYA</div>
+                <p>AI-Powered Indian Legal Platform providing accessible justice to 1.4 billion citizens.</p>
+                <p class="footer-copy">&copy; 2026 NYAYA Legal AI. All rights reserved.</p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <a href="chat.html">Legal Acts</a>
+                    <a href="cases.html">Recent Cases</a>
+                    <a href="lawyers.html">Expert Lawyers</a>
+                    <a href="chat.html">AI Consultation</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Support</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Advancing Indian Jurisprudence through Technology</p>
+        </div>
+    </footer>
+
+</body>
+</html>

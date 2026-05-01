@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYAYA — Lawyer Portfolio</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="portfolio_setup.css"> <!-- Reusing setup styles for premium look -->
+    <style>
+        .profile-hero {
+            padding: 100px 0 50px;
+            background: #000;
+            color: #fff;
+            text-align: center;
+        }
+
+        .profile-main {
+            max-width: 1000px;
+            margin: -50px auto 50px;
+            background: #fff;
+            color: #000;
+            padding: 50px;
+            border: 2px solid #000;
+            box-shadow: 15px 15px 0 #c9a84c;
+            display: flex;
+            gap: 40px;
+        }
+
+        .profile-side {
+            flex: 0 0 300px;
+            text-align: center;
+        }
+
+        .large-avatar {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border: 5px solid #c9a84c;
+            margin-bottom: 20px;
+        }
+
+        .profile-content {
+            flex: 1;
+        }
+
+        .spec-label {
+            background: #c9a84c;
+            color: #000;
+            padding: 5px 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .stat-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+            padding: 20px;
+            background: #32974e;
+            border-left: 5px solid #c9a84c;
+        }
+
+        .stat-item h4 {
+            font-size: 0.8rem;
+            opacity: 0.6;
+            text-transform: uppercase;
+        }
+
+        .stat-item p {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .contact-action {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+        }
+    </style>
+</head>
+
+<body style="background: #f4f4f4;">
+
+    <header id="navbar" class="scrolled">
+        <a href="home.html" class="logo">N<span class="gold">Y</span>AYA</a>
+        <nav id="nav-links">
+            <ul>
+                <li><a href="home.html">Home</a></li><li><a href="acts.html">Acts</a></li>
+                
+                <li><a href="chat.html">AI Chat</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="profile-hero">
+        <h1 id="hero-name">Lawyer Profile</h1>
+        <p class="gold" id="hero-jurisdiction">Loading Jurisdiction...</p>
+    </div>
+
+    <main class="profile-main">
+        <aside class="profile-side">
+            <div id="photo-container">
+                <img src="" alt="Lawyer Photo" id="profile-photo" class="large-avatar" style="display:none;">
+                <div id="profile-initials" class="large-avatar"
+                    style="display:flex; align-items:center; justify-content:center; background:#c9a84c; color:#000; font-size:5rem; font-weight:700;">
+                </div>
+            </div>
+            <h2 id="profile-name">Name</h2>
+            <p id="profile-position">Position</p>
+        </aside>
+
+        <section class="profile-content">
+            <span class="spec-label" id="profile-specialization">Specialization</span>
+            <p id="profile-education" style="font-style: italic; margin-bottom: 25px;">Education Details</p>
+
+            <div class="stat-box">
+                <div class="stat-item">
+                    <h4>Handled Cases</h4>
+                    <p id="val-handled">0</p>
+                </div>
+                <div class="stat-item">
+                    <h4>Success Rate</h4>
+                    <p id="val-success">0%</p>
+                </div>
+            </div>
+
+            <h3>About My Practice</h3>
+            <p id="profile-top-cases" style="margin-bottom: 25px;">Landmark cases and experience...</p>
+
+            <div class="contact-card" style="padding: 20px; background: #000; color: #fff;">
+                <h3>Contact Information</h3>
+                <p>📞 <span id="val-phone">---</span></p>
+                <p>✉️ <span id="val-email">---</span></p>
+                <p>📍 <span id="val-state">---</span></p>
+            </div>
+
+            <div class="contact-action">
+                <button class="btn btn-primary" onclick="window.history.back()">Go Back</button>
+                <button class="btn btn-gold" id="chat-button">Start A Conversation</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const lawyerId = urlParams.get('id');
+
+            if (!lawyerId) {
+                alert("Lawyer not found.");
+                window.location.href = 'home.html';
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:8080/api/lawyer/profile/${lawyerId}`);
+                if (!response.ok) throw new Error("Profile not found");
+
+                const profile = await response.json();
+
+                // Set data
+                document.getElementById('profile-name').textContent = profile.user.name;
+                document.getElementById('hero-name').textContent = profile.user.name;
+                document.getElementById('profile-position').textContent = profile.position || 'Advocate';
+                document.getElementById('hero-jurisdiction').textContent = profile.jurisdiction || 'High Court';
+                document.getElementById('profile-specialization').textContent = profile.specialization || 'General Law';
+                document.getElementById('profile-education').textContent = profile.education || 'N/A';
+                document.getElementById('val-handled').textContent = profile.handledCases || 0;
+
+                const rate = profile.handledCases > 0 ? Math.round((profile.successfulCases / profile.handledCases) * 100) : 0;
+                document.getElementById('val-success').textContent = rate + '%';
+
+                document.getElementById('profile-top-cases').textContent = profile.topCases || 'Experienced in handling complex legal matters across various domains.';
+
+                document.getElementById('val-phone').textContent = profile.phone || 'N/A';
+                document.getElementById('val-email').textContent = profile.email || profile.user.email;
+                document.getElementById('val-state').textContent = profile.state || 'India';
+
+                // Photo vs Initials
+                if (profile.photoUrl) {
+                    const img = document.getElementById('profile-photo');
+                    img.src = profile.photoUrl;
+                    img.style.display = 'block';
+                    document.getElementById('profile-initials').style.display = 'none';
+                } else {
+                    const initials = profile.user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                    document.getElementById('profile-initials').textContent = initials;
+                }
+
+                document.getElementById('chat-button').addEventListener('click', () => {
+                    window.location.href = `lawyer_chat.html?lawyerId=${lawyerId}`;
+                });
+
+            } catch (error) {
+                console.error(error);
+                alert("Error loading profile. Check if backend is running.");
+            }
+        });
+    </script>
+</body>
+
+</html>

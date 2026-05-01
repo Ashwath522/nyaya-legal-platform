@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYAYA — Find Lawyers</title>
+    <link rel="stylesheet" href="home.css">
+    <style>
+        .lawyers-hero {
+            padding: 120px 0 60px;
+            background: #000;
+            color: #fff;
+            text-align: center;
+        }
+        .search-bar {
+            max-width: 800px;
+            margin: -40px auto 40px;
+            background: #fff;
+            padding: 10px;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 2px solid #000;
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            font-family: Georgia, serif;
+            font-size: 1rem;
+            outline: none;
+        }
+        .lawyers-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        /* Reusing some home layout logic but for a full list */
+        .full-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: #c9a84c;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="navbar" class="scrolled">
+        <a href="home.html" class="logo">N<span class="gold">Y</span>AYA</a>
+        <nav id="nav-links">
+            <ul>
+                <li><a href="home.html">Home</a></li><li><a href="acts.html">Acts</a></li>
+                
+                <li><a href="chat.html">AI Chat</a></li>
+                <li><a href="login.html" id="nav-login-btn">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="lawyers-hero">
+        <h1 class="section-title">Verified <span class="gold">Lawyers</span></h1>
+        <p class="section-subtitle">Connect with top legal professionals across jurisdictions</p>
+    </section>
+
+    <div class="search-bar">
+        <input type="text" id="lawyer-search" placeholder="Search by name, specialization, or city...">
+        <button class="btn btn-primary">Search</button>
+    </div>
+
+    <main class="lawyers-container">
+        <div id="lawyers-grid-full" class="full-grid">
+            <div class="loading">Fetching the Legal Network...</div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('lawyers-grid-full');
+
+            async function loadAllLawyers() {
+                const sessionData = sessionStorage.getItem('nyaya_session');
+                const currentUser = sessionData ? JSON.parse(sessionData) : null;
+                const currentUserId = currentUser ? currentUser.userId : null;
+
+                try {
+                    const response = await fetch('http://localhost:8080/api/lawyer/profiles');
+                    if (!response.ok) throw new Error("Connection failed");
+                    
+                    let profiles = await response.json();
+                    
+                    if (currentUserId) {
+                        profiles = profiles.filter(p => p.user.id !== currentUserId);
+                    }
+                    
+                    grid.innerHTML = '';
+
+                    if (profiles.length === 0) {
+                        grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">No lawyers found.</p>';
+                        return;
+                    }
+
+                    profiles.forEach(profile => {
+                        const initials = profile.user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                        const successRate = profile.handledCases > 0 ? Math.round((profile.successfulCases / profile.handledCases) * 100) : 0;
+                        
+                        const card = `
+                            <div class="lawyer-card-wrapper">
+                                <div class="lawyer-card premium-layout">
+                                    <div class="lawyer-front">
+                                        <div class="layout-top">
+                                            <div class="lawyer-avatar-container">
+                                                ${profile.photoUrl ? `<img src="${profile.photoUrl}" class="lawyer-img">` : `<div class="lawyer-avatar">${initials}</div>`}
+                                                <h3 class="lawyer-name-bottom">${profile.user.name}</h3>
+                                            </div>
+                                            <div class="lawyer-info-right">
+                                                <span class="specialization-tag">${profile.specialization || 'General Law'}</span>
+                                                <p class="lawyer-spec">${profile.jurisdiction || 'High Court'}</p>
+                                                <div class="lawyer-stars">★★★★★</div>
+                                            </div>
+                                        </div>
+                                        <div class="lawyer-stat">
+                                            <span>Success rate: ${successRate}%</span>
+                                            <div class="progress-bar"><div class="progress-fill" style="width: ${successRate}%"></div></div>
+                                        </div>
+                                    </div>
+                                    <div class="lawyer-back">
+                                        <h3>${profile.user.name}</h3>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-gold btn-sm" onclick="location.href='lawyer_portfolio.html?id=${profile.user.id}'">View Profile</button>
+                                            <button class="btn btn-outline btn-sm" onclick="location.href='lawyer_chat.html?lawyerId=${profile.user.id}'">Start Conversation</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        grid.insertAdjacentHTML('beforeend', card);
+                    });
+
+                } catch (e) {
+                    grid.innerHTML = '<p style="color: red; text-align: center;">Error loading registry.</p>';
+                }
+            }
+
+            loadAllLawyers();
+        });
+    </script>
+</body>
+</html>

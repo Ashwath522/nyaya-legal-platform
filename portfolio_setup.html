@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYAYA — Lawyer Portfolio Setup</title>
+    <link rel="stylesheet" href="portfolio_setup.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Georgia&display=swap" rel="stylesheet">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+    <!-- Premium Overlay: Jail Cage -->
+    <div id="jail-overlay" class="jail-overlay">
+        <div class="cage-container">
+            <div class="bar bar-left"></div>
+            <div class="bar bar-left"></div>
+            <div class="bar bar-left"></div>
+            <div class="bar bar-left"></div>
+            <div class="bar bar-right"></div>
+            <div class="bar bar-right"></div>
+            <div class="bar bar-right"></div>
+            <div class="bar bar-right"></div>
+        </div>
+        <div class="jail-lock">
+            <svg viewBox="0 0 100 100" width="80" height="80">
+                <rect x="25" y="40" width="50" height="40" rx="5" fill="#c9a84c" />
+                <path d="M35 40 V25 A15 15 0 0 1 65 25 V40" fill="none" stroke="#c9a84c" stroke-width="8" stroke-linecap="round" />
+                <circle cx="50" cy="60" r="5" fill="#000" />
+            </svg>
+        </div>
+    </div>
+
+    <div class="portfolio-container">
+        <header>
+            <div class="emblem-container">
+                <!-- National Emblem SVG Placeholder -->
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Emblem_of_India.svg" alt="National Emblem of India" class="national-emblem">
+            </div>
+            <h1>Lawyer Portfolio Setup</h1>
+            <p class="subtitle">Complete your profile to join the NYAYA elite legal network.</p>
+        </header>
+
+        <form id="portfolio-form">
+            <!-- Personal Details -->
+            <section class="form-section">
+                <h3>Personal Information</h3>
+                <div class="input-group">
+                    <label for="full-name">Full Name (As per Bar Council)</label>
+                    <input type="text" id="full-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="row">
+                    <div class="input-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" placeholder="e.g. 35" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" required>
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Professional Details -->
+            <section class="form-section">
+                <h3>Professional Credentials</h3>
+                <div class="row">
+                    <div class="input-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" placeholder="e.g. Maharashtra" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="jurisdiction">Jurisdiction</label>
+                        <input type="text" id="jurisdiction" placeholder="e.g. High Court of Mumbai" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="position">Current Position</label>
+                    <input type="text" id="position" placeholder="e.g. Senior Advocate" required>
+                </div>
+                <div class="input-group">
+                    <label for="specialization">Primary Specialization</label>
+                    <select id="specialization" required>
+                        <option value="" disabled selected>Select Specialization</option>
+                        <option value="Criminal Law">Criminal Law</option>
+                        <option value="Family Law">Family Law</option>
+                        <option value="Civil Litigation">Civil Litigation</option>
+                        <option value="Corporate Law">Corporate Law</option>
+                        <option value="Cyber Law">Cyber Law</option>
+                        <option value="Constitutional Law">Constitutional Law</option>
+                        <option value="Human Rights">Human Rights</option>
+                    </select>
+                </div>
+                <div class="row">
+                    <div class="input-group">
+                        <label for="handled-cases">Total Cases Handled</label>
+                        <input type="number" id="handled-cases" placeholder="0" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="success-cases">Successful Cases</label>
+                        <input type="number" id="success-cases" placeholder="0" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="top-cases">Landmark/Top Cases (Briefly describe)</label>
+                    <textarea id="top-cases" rows="3" placeholder="Describe cases that define your career..."></textarea>
+                </div>
+            </section>
+
+            <!-- Education & Contact -->
+            <section class="form-section">
+                <h3>Academic & Contact</h3>
+                <div class="input-group">
+                    <label for="education">Education / Competitions</label>
+                    <textarea id="education" rows="3" placeholder="LLB, LLM, Moot Court Wins, etc."></textarea>
+                </div>
+                <div class="row">
+                    <div class="input-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+91 00000 00000" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="prof-email">Professional Email</label>
+                        <input type="email" id="prof-email" placeholder="official@law.com" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="photo-url">Profile Image URL</label>
+                    <input type="url" id="photo-url" placeholder="https://example.com/photo.jpg">
+                </div>
+            </section>
+
+            <button type="submit" class="btn-submit">Initialize Portfolio</button>
+        </form>
+    </div>
+
+    <script src="portfolio_setup.js"></script>
+</body>
+</html>

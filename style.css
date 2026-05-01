@@ -1,0 +1,135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    background: #fff;
+    overflow: hidden;
+  }
+  
+  /* FULL SCREEN INTRO */
+  #intro-screen {
+    width: 100vw;
+    height: 100vh;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* ================================
+     GAVEL — rotated 45 degrees
+     positioned top right offscreen
+  ================================ */
+  #gavel-wrapper {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  
+    /* 45 degree angle */
+    transform: rotate(-45deg);
+  
+    /* starts top right offscreen */
+    top: -200px;
+    right: -200px;
+  
+    transform-origin: bottom center;
+  }
+  
+  #gavel-head {
+    width: 240px;        /* was 160px */
+    height: 100px;       /* was 70px */
+    background: #3b2006;
+    border-radius: 7px;
+    position: relative;
+    box-shadow: 5px 5px 0px #1a0e02;
+  }
+  
+  #gavel-band {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35px;         /* was 25px */
+    height: 100%;
+    background: #5c3510;
+    border-radius: 2px;
+  }
+  
+  #gavel-handle {
+    width: 40px;         /* was 28px */
+    height: 320px;       /* was 220px */
+    background: linear-gradient(
+      to bottom,
+      #6b3f1a,
+      #3b2006
+    );
+    border-radius: 0 0 8px 8px;
+    box-shadow: 4px 4px 0px #1a0e02;
+  }
+
+  
+  /* ================================
+     IMPACT FLASH DOT
+  ================================ */
+  #impact-point {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #000000;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    z-index: 10;
+  }
+  
+  /* ================================
+     TEXT LINES
+  ================================ */
+  #text1 {
+    position: absolute;
+    top: 62%;          /* was 42% — moved down near hammer bottom */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Georgia', serif;
+    font-size: 58px;
+    font-weight: 700;
+    letter-spacing: 7px;
+    color: #000;
+    white-space: nowrap;
+    display: flex;
+    z-index: 5;
+  }
+  
+  #text2 {
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Georgia', serif;
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: #000;
+    white-space: nowrap;
+    display: flex;
+    z-index: 5;
+  }
+  
+  /* individual letters */
+  #text1 span,
+  #text2 span {
+    display: inline-block;
+    opacity: 0;
+    transform: scale(0);
+  }
+  
+  .gold {
+    color: #c9a84c !important;
+  }

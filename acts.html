@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYAYA — Legal Acts Search</title>
+  <meta name="description" content="Search and understand Indian Legal Acts with AI-powered insights.">
+  <link rel="stylesheet" href="acts.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="acts.js" defer></script>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header id="navbar">
+    <a href="home.html" class="logo">N<span class="gold">Y</span>AYA</a>
+    <button id="hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav-links">
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="acts.html" class="active">Acts</a></li>
+        <li><a href="cases.html">Cases</a></li>
+        <li><a href="lawyers.html">Lawyers</a></li>
+        <li><a href="chat.html">AI Chat</a></li>
+        <li><a href="login.html" id="nav-login">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- SEARCH HEADER -->
+  <section class="acts-header">
+    <div class="acts-header-content">
+      <h1>Legal <span class="gold">Insights</span></h1>
+      <p>AI-Powered Knowledge of Indian Laws & Acts</p>
+
+      <div class="search-container">
+        <input type="text" id="acts-search-input"
+          placeholder="Search for an act, section, or keyword (e.g., 'IPC 379' or 'Dowry')">
+        <button id="acts-search-btn" class="search-btn">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="filter-chips">
+        <button class="chip" data-query="Indian Penal Code">IPC</button>
+        <button class="chip" data-query="Bharatiya Nyaya Sanhita">BNS</button>
+        <button class="chip" data-query="Code of Criminal Procedure">CrPC</button>
+        <button class="chip" data-query="Information Technology Act">IT Act</button>
+        <button class="chip" data-query="Protection of Children from Sexual Offences Act">POCSO</button>
+        <button class="chip" data-query="Protection of Women from Domestic Violence Act">DV Act</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS GRID -->
+  <section class="acts-results-section">
+    <div class="results-meta">
+      <h2 id="results-title">Featured Acts</h2>
+      <p id="results-count">Get insights on Indian laws and acts</p>
+    </div>
+
+    <!-- Loader -->
+    <div class="loader-container" id="loader" style="display: none;">
+      <div class="spinner"></div>
+      <p>Consulting NYAYA AI Knowledge Base...</p>
+    </div>
+
+    <!-- Error/Empty State -->
+    <div class="message-container" id="message-container" style="display: none;">
+      <p id="message-text"></p>
+    </div>
+
+    <div class="results-grid" id="results-grid">
+      <!-- Cards will be injected here by acts.js -->
+    </div>
+  </section>
+
+  <!-- ACT DETAIL MODAL -->
+  <div class="modal-overlay" id="act-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <div class="modal-header">
+        <div class="modal-badge" id="modal-badge">DOCUMENT</div>
+        <h2 id="modal-title">Act Title</h2>
+        <p class="modal-source">Source: <span class="gold">NYAYA Legal AI</span></p>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Content injected here -->
+      </div>
+      <div style="margin-top: 20px; text-align: center;">
+        <button class="btn" id="continue-act-btn" style="background: #000; color: #fff; padding: 10px 20px; font-family: inherit; cursor: pointer; border: 2px solid #c9a84c;">Tell me more about this</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

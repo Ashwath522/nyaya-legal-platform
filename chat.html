@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYAYA — AI Legal Chat</title>
+    <link rel="stylesheet" href="home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background: #fff; 
+            color: #000; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            overflow: hidden; 
+        }
+        #chat-navbar { 
+            background: #000; 
+            padding: 15px 40px; 
+            border-bottom: 2px solid #c9a84c; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        .main-layout { 
+            display: flex; 
+            flex: 1; 
+            overflow: hidden; 
+            justify-content: center;
+        }
+
+        .chat-container { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            max-width: 900px; 
+            width: 100%; 
+            padding: 20px; 
+        }
+        .chat-messages { 
+            flex: 1; 
+            overflow-y: auto; 
+            padding: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 20px; 
+            border: 2px solid #000; 
+            margin-bottom: 20px; 
+            background: #fdfdfd;
+            box-shadow: 5px 5px 0 #000;
+        }
+
+        .msg { 
+            padding: 18px 22px; 
+            max-width: 85%; 
+            line-height: 1.6;
+            font-size: 1rem;
+            position: relative;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .msg-ai { 
+            background: #000; 
+            color: #fff;
+            border-left: 4px solid #c9a84c; 
+            align-self: flex-start;
+            box-shadow: 2px 2px 0 #c9a84c;
+        }
+        .msg-user { 
+            background: #c9a84c; 
+            color: #000; 
+            align-self: flex-end; 
+            border: 2px solid #000;
+            font-weight: 500;
+            box-shadow: -2px 2px 0 #000;
+        }
+
+        .chat-input-area { 
+            display: flex; 
+            gap: 10px; 
+            padding: 10px 0; 
+        }
+        .chat-input-area input { 
+            flex: 1; 
+            background: #fff; 
+            border: 2px solid #000; 
+            padding: 18px; 
+            color: #000; 
+            font-family: inherit; 
+            font-size: 1rem;
+            outline: none; 
+            transition: all 0.3s;
+            box-shadow: 3px 3px 0 #000;
+        }
+        .chat-input-area input:focus { 
+            border-color: #c9a84c; 
+            box-shadow: 3px 3px 0 #c9a84c;
+        }
+        
+        /* Interactive Elements Output by AI */
+        .category-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .ai-chip {
+            background: #222;
+            color: #c9a84c;
+            border: 1px solid #c9a84c;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .ai-chip:hover {
+            background: #c9a84c;
+            color: #000;
+        }
+        .act-link-container {
+            margin-top: 15px;
+            padding: 12px;
+            border: 1px dashed rgba(201, 168, 76, 0.5);
+            background: rgba(201, 168, 76, 0.05);
+            display: inline-block;
+        }
+        .act-link {
+            color: #c9a84c;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        
+        /* Loading animation */
+        .typing-indicator {
+            display: flex;
+            gap: 5px;
+            padding: 5px;
+        }
+        .dot {
+            width: 8px; height: 8px; background: #c9a84c; border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+        .dot:nth-child(1) { animation-delay: -0.32s; }
+        .dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STATIC NAVBAR - NO GSAP dependency needed here -->
+    <header id="chat-navbar">
+        <a href="/" class="logo" style="color: #fff; text-decoration: none; font-size: 1.5rem; font-weight: 700; font-family: 'Playfair Display', serif;">N<span style="color:#c9a84c;">Y</span>AYA</a>
+        <nav>
+            <ul style="display: flex; gap: 2rem; list-style: none; margin:0;">
+                <li><a href="/" style="color: #fff; text-decoration:none;">Home</a></li>
+                <li><a href="acts.html" style="color: #fff; text-decoration:none;">Acts</a></li>
+                <li><a href="cases.html" style="color: #fff; text-decoration:none;">Cases</a></li>
+                <li><a href="lawyers.html" style="color: #fff; text-decoration:none;">Lawyers</a></li>
+                <li><a href="chat.html" class="active" style="color: #c9a84c; text-decoration:none; font-weight:700;">AI Chat</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-layout">
+        <main class="chat-container">
+            <div class="chat-messages" id="chat-msgs">
+                <div class="msg msg-ai">
+                    Namaste. I am Nyaya, your Indian Legal AI Assistant.<br><br>
+                    Describe your legal issue to me freely, or select an option below so I can guide you through relevant acts and next steps.<br>
+                    <div class="category-chips">
+                        <button class="ai-chip">Harassment</button>
+                        <button class="ai-chip">Land Dispute</button>
+                        <button class="ai-chip">Divorce</button>
+                        <button class="ai-chip">Cybercrime</button>
+                        <button class="ai-chip">Consumer Complaint</button>
+                        <button class="ai-chip">Fraud</button>
+                        <button class="ai-chip">Employment Issue</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area" id="input-area">
+                <input type="text" id="user-input" placeholder="Describe your legal situation clearly..." autocomplete="off">
+                <button class="btn btn-outline" id="continue-btn" style="border-color: #000; color: #000; font-weight: 600;">Continue</button>
+                <button class="btn btn-primary" id="send-btn" style="padding: 18px 30px; cursor: pointer; background: #000; color: #fff; font-weight: 700;">Ask NYAYA</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const msgs = document.getElementById('chat-msgs');
+            const input = document.getElementById('user-input');
+            const sendBtn = document.getElementById('send-btn');
+            const continueBtn = document.getElementById('continue-btn');
+
+            // Conversation Context with 24-hour persistence
+            const HISTORY_KEY = 'nyaya_ai_chat_history';
+            let conversationHistory = [];
+            
+            try {
+                const stored = localStorage.getItem(HISTORY_KEY);
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    const now = new Date().getTime();
+                    // Keep logs strictly within the last 24 hours (86400000 ms)
+                    conversationHistory = parsed.filter(item => (now - item.timestamp) < 86400000);
+                }
+            } catch (e) {
+                conversationHistory = [];
+            }
+
+            function saveHistory() {
+                localStorage.setItem(HISTORY_KEY, JSON.stringify(conversationHistory));
+            }
+
+            // Restore previous messages to UI on load
+            if (conversationHistory.length > 0) {
+                // Clear the default greeting
+                msgs.innerHTML = '';
+                conversationHistory.forEach(log => {
+                    const isAI = log.text.startsWith("Nyaya AI: ");
+                    let rawText = log.text;
+                    if(isAI) rawText = rawText.replace("Nyaya AI: ", "");
+                    if(!isAI) rawText = rawText.replace("User: ", "");
+                    
+                    // Call the UI append function but without animating the historical ones
+                    appendMessage(rawText, isAI, true); 
+                });
+            } else {
+                // Initial Greetings
+                msgs.innerHTML = `
+                <div class="msg msg-ai">
+                    Namaste. I am Nyaya, your Indian Legal AI Assistant.<br><br>
+                    Describe your legal issue to me freely, or select an option below so I can guide you through relevant acts and next steps.<br>
+                    <div class="category-chips">
+                        <button class="ai-chip">Harassment</button>
+                        <button class="ai-chip">Land Dispute</button>
+                        <button class="ai-chip">Divorce</button>
+                        <button class="ai-chip">Cybercrime</button>
+                        <button class="ai-chip">Consumer Complaint</button>
+                        <button class="ai-chip">Fraud</button>
+                        <button class="ai-chip">Employment Issue</button>
+                    </div>
+                </div>`;
+            }
+
+            function appendMessage(text, isAI, isHistory = false) {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = `msg ${isAI ? 'msg-ai' : 'msg-user'}`;
+                
+                // Parse special tags from AI response
+                if (isAI) {
+                    let formattedText = text;
+                    
+                    // Add Categories dynamic block if the AI requests it
+                    if (formattedText.includes('SHOW_CATEGORIES')) {
+                        formattedText = formattedText.replace('SHOW_CATEGORIES', '');
+                        formattedText += `
+                        <div class="category-chips" style="margin-top: 20px;">
+                            <button class="ai-chip">Harassment</button>
+                            <button class="ai-chip">Land Dispute</button>
+                            <button class="ai-chip">Divorce</button>
+                            <button class="ai-chip">Cybercrime</button>
+                            <button class="ai-chip">Consumer Complaint</button>
+                            <button class="ai-chip">Fraud</button>
+                        </div>`;
+                    }
+
+                    // Extract the Act and insert a hyperlinked div
+                    if (formattedText.includes('RELEVANT_ACT:')) {
+                        const parts = formattedText.split('RELEVANT_ACT:');
+                        const mainText = parts[0];
+                        const actDetails = parts[1].trim(); 
+                        formattedText = mainText + `
+                        <br>
+                        <div class="act-link-container">
+                            Study the Relevant Act: <a href="acts.html?query=${encodeURIComponent(actDetails)}" target="_blank" class="act-link">${actDetails} &rarr;</a>
+                        </div>`;
+                    }
+
+                    // Extract Case Matches
+                    if (formattedText.includes('MATCH_CASE:')) {
+                        const parts = formattedText.split('MATCH_CASE:');
+                        const mainText = parts[0];
+                        const caseDetails = parts[1].trim().split('\n')[0]; // Get just the case id line
+                        formattedText = mainText + `
+                        <br>
+                        <div class="act-link-container" style="border-color: #6c757d; background: rgba(108, 117, 125, 0.05);">
+                            Past Case Matched: <a href="cases.html?id=${encodeURIComponent(caseDetails)}" target="_blank" class="act-link" style="color: #6c757d;">Review Case ${caseDetails} &rarr;</a>
+                        </div>`;
+                    }
+
+                    // Simple line breaks for standard layout
+                    formattedText = formattedText.replace(/\n/g, '<br>');
+                    msgDiv.innerHTML = formattedText;
+                } else {
+                    msgDiv.textContent = text;
+                }
+
+                msgs.appendChild(msgDiv);
+                msgs.scrollTop = msgs.scrollHeight;
+                
+                if (isAI) attachChipListeners();
+            }
+
+            function showLoader() {
+                const loader = document.createElement('div');
+                loader.className = 'msg msg-ai loader-msg';
+                loader.id = 'typing-loader';
+                loader.innerHTML = `
+                    <div class="typing-indicator">
+                        Analysing Indian Law <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                    </div>`;
+                msgs.appendChild(loader);
+                msgs.scrollTop = msgs.scrollHeight;
+            }
+
+            function removeLoader() {
+                const loader = document.getElementById('typing-loader');
+                if (loader) loader.remove();
+            }
+
+            async function sendMessage(text) {
+                if (!text.trim()) return;
+                
+                // Add message to UI
+                appendMessage(text, false);
+                input.value = '';
+                input.disabled = true;
+                sendBtn.disabled = true;
+
+                // Create context awareness and persist
+                const userMsg = { text: "User: " + text, timestamp: new Date().getTime() };
+                conversationHistory.push(userMsg);
+                if (conversationHistory.length > 10) conversationHistory.shift(); // Keep a bit more context
+                saveHistory();
+                
+                showLoader();
+
+                try {
+                    // Send history excluding previous errors
+                    const validHistory = conversationHistory.filter(h => !h.error);
+                    const contextualQuery = validHistory.map(h => h.text).join("\\n");
+                    
+                    const response = await fetch(`http://localhost:8080/api/legal/search?query=${encodeURIComponent(contextualQuery)}`);
+                    let aiResponse = "";
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        aiResponse = data.result || "I apologize, but I am unable to connect to the legal knowledge base right now.";
+                        
+                        removeLoader();
+                        appendMessage(aiResponse, true);
+                        conversationHistory.push({ text: "Nyaya AI: " + aiResponse, timestamp: new Date().getTime() });
+                    } else {
+                        aiResponse = "System error: Backend returned " + response.status;
+                        removeLoader();
+                        appendMessage(aiResponse, true);
+                        // Mark as error so we don't send it back as context later
+                        conversationHistory.push({ text: "Nyaya AI: " + aiResponse, timestamp: new Date().getTime(), error: true });
+                    }
+                    saveHistory();
+                } catch (error) {
+                    removeLoader();
+                    const errorMsg = "Connection error. Ensure the Spring Boot backend is running.";
+                    appendMessage(errorMsg, true);
+                    conversationHistory.push({ text: "Nyaya AI: " + errorMsg, timestamp: new Date().getTime(), error: true });
+                    saveHistory();
+                }
+
+                input.disabled = false;
+                sendBtn.disabled = false;
+                input.focus();
+            }
+
+            function attachChipListeners() {
+                document.querySelectorAll('.ai-chip').forEach(chip => {
+                    // Clone node removes event listeners to prevent duplicate triggers
+                    const newChip = chip.cloneNode(true);
+                    chip.parentNode.replaceChild(newChip, chip);
+                    
+                    newChip.addEventListener('click', () => {
+                        const category = newChip.textContent;
+                        sendMessage(`I need legal guidance regarding a ${category} matter.`);
+                        // Hide all chips in the same div so the chat is cleaner after clicking
+                        newChip.parentElement.style.display = 'none';
+                    });
+                });
+            }
+
+            // Init listeners
+            sendBtn.addEventListener('click', () => sendMessage(input.value));
+            continueBtn.addEventListener('click', () => sendMessage("Please tell me more. Continue from where you left off and explain in more detail."));
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendMessage(input.value);
+            });
+            attachChipListeners();
+        });
+    </script>
+</body>
+</html>
